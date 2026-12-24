@@ -18,6 +18,7 @@ use function is_array;
 use function is_string;
 
 /**
+ * @template T
  * @internal
  */
 trait ElementTypeTrait
@@ -29,7 +30,7 @@ trait ElementTypeTrait
         return $this->elementType;
     }
 
-    /** @return array<array-key, mixed> */
+    /** @return array<array-key, T|string|array<array-key, T>> */
     public function __serialize(): array
     {
         if (!isset($this->elementType)) {
@@ -48,6 +49,8 @@ trait ElementTypeTrait
             $data = $data['data'];
         }
 
-        parent::__unserialize($data);
+        /** @var array<array-key, T> $items */
+        $items = $data;
+        parent::__unserialize($items);
     }
 }
