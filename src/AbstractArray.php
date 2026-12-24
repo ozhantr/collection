@@ -124,7 +124,7 @@ abstract class AbstractArray implements ArrayInterface
      * @link https://www.php.net/manual/en/language.oop5.magic.php#language.oop5.magic.serialize
      * @link https://www.php.net/serialize
      *
-     * @return array<array-key, T>
+     * @return array<array-key, mixed>
      */
     public function __serialize(): array
     {
@@ -134,10 +134,11 @@ abstract class AbstractArray implements ArrayInterface
     /**
      * Adds unserialized data to the object.
      *
-     * @param array<array-key, T> $data
+     * @param array<array-key, mixed> $data
      */
     public function __unserialize(array $data): void
     {
+        /** @var array<array-key, T> $data */
         $this->data = $data;
     }
 
