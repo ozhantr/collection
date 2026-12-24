@@ -77,6 +77,7 @@ use Ramsey\Collection\Tool\ElementTypeTrait;
  */
 class Collection extends AbstractCollection
 {
+    /** @use ElementTypeTrait<T> */
     use ElementTypeTrait;
 
     /**
