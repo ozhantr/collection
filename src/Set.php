@@ -42,6 +42,7 @@ use Ramsey\Collection\Tool\ElementTypeTrait;
  */
 class Set extends AbstractSet
 {
+    /** @use ElementTypeTrait<T> */
     use ElementTypeTrait;
 
     /**
