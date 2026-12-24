@@ -18,8 +18,9 @@ use function is_array;
 use function is_string;
 
 /**
- * @template T
  * @internal
+ *
+ * @template T
  */
 trait ElementTypeTrait
 {
