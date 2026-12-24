@@ -32,6 +32,7 @@ use function array_key_first;
  */
 class Queue extends AbstractArray implements QueueInterface
 {
+    /** @use ElementTypeTrait<T> */
     use ElementTypeTrait;
     use TypeTrait;
     use ValueToStringTrait;
