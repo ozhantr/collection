@@ -188,6 +188,15 @@ abstract class AbstractMap extends AbstractArray implements MapInterface
     /**
      * @return array<K, T>
      */
+    public function __serialize(): array
+    {
+        /** @var array<K, T> */
+        return parent::__serialize();
+    }
+
+    /**
+     * @return array<K, T>
+     */
     public function toArray(): array
     {
         /** @var array<K, T> */
