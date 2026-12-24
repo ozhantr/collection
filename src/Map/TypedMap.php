@@ -115,7 +115,7 @@ class TypedMap extends AbstractTypedMap
         return $this->valueType;
     }
 
-    /** @return array<K, T>|array{data: array<K, T>, "\0keyType": string, "\0valueType": string} */
+    /** @return array<array-key, T|string|array<K, T>> */
     public function __serialize(): array
     {
         if ($this->legacy) {
@@ -125,7 +125,7 @@ class TypedMap extends AbstractTypedMap
         return [
             "\0keyType" => $this->keyType,
             "\0valueType" => $this->valueType,
-            'data' => $this->data,
+            'data' => parent::__serialize(),
         ];
     }
 
