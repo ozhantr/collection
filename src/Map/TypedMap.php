@@ -87,6 +87,8 @@ use function is_string;
  */
 class TypedMap extends AbstractTypedMap
 {
+    private bool $legacy = false;
+
     /**
      * Constructs a map object of the specified key and value types,
      * optionally with the specified data.
@@ -113,9 +115,10 @@ class TypedMap extends AbstractTypedMap
         return $this->valueType;
     }
 
+    /** @return array<K, T>|array{data: array<K, T>, "\0keyType": string, "\0valueType": string} */
     public function __serialize(): array
     {
-        if (!isset($this->keyType, $this->valueType)) {
+        if ($this->legacy) {
             return parent::__serialize();
         }
 
@@ -126,6 +129,7 @@ class TypedMap extends AbstractTypedMap
         ];
     }
 
+    /** @param array<array-key, mixed> $data */
     public function __unserialize(array $data): void
     {
         if (
@@ -136,8 +140,12 @@ class TypedMap extends AbstractTypedMap
             $this->keyType = $data["\0keyType"];
             $this->valueType = $data["\0valueType"];
             $data = $data['data'];
+        } else {
+            $this->legacy = true;
         }
 
-        parent::__unserialize($data);
+        /** @var array<K, T> $items */
+        $items = $data;
+        parent::__unserialize($items);
     }
 }
