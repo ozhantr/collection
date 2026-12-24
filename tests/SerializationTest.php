@@ -21,6 +21,7 @@ class SerializationTest extends TestCase
     public function testCollectionRetainsTypeWhenEmpty(): void
     {
         $collection = unserialize(serialize(new Collection('string')));
+        $this->assertInstanceOf(Collection::class, $collection);
 
         $this->assertSame('string', $collection->getType());
         $this->expectException(InvalidArgumentException::class);
@@ -30,6 +31,7 @@ class SerializationTest extends TestCase
     public function testSetRetainsTypeAndUniqueness(): void
     {
         $set = unserialize(serialize(new Set('int', [42])));
+        $this->assertInstanceOf(Set::class, $set);
 
         $this->assertSame('int', $set->getType());
         $set->add(42);
@@ -39,6 +41,7 @@ class SerializationTest extends TestCase
     public function testQueueRetainsTypeAndOrder(): void
     {
         $queue = unserialize(serialize(new Queue('int', [1, 2])));
+        $this->assertInstanceOf(Queue::class, $queue);
 
         $this->assertSame('int', $queue->getType());
         $queue->add(3);
@@ -48,6 +51,7 @@ class SerializationTest extends TestCase
     public function testDoubleEndedQueueRetainsTypeAtBothEnds(): void
     {
         $queue = unserialize(serialize(new DoubleEndedQueue('int', [2])));
+        $this->assertInstanceOf(DoubleEndedQueue::class, $queue);
 
         $queue->addFirst(1);
         $queue->addLast(3);
@@ -58,6 +62,7 @@ class SerializationTest extends TestCase
     {
         $data = ['data' => 1, 'keyType' => 2, 'valueType' => 3];
         $map = unserialize(serialize(new TypedMap('string', 'int', $data)));
+        $this->assertInstanceOf(TypedMap::class, $map);
 
         $this->assertSame('string', $map->getKeyType());
         $this->assertSame('int', $map->getValueType());
@@ -100,6 +105,7 @@ class SerializationTest extends TestCase
     {
         $data = ['data' => null, 'elementType' => 'int'];
         $collection = unserialize(serialize(new Collection('mixed', $data)));
+        $this->assertInstanceOf(Collection::class, $collection);
 
         $this->assertSame('mixed', $collection->getType());
         $this->assertSame($data, $collection->toArray());
